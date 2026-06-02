@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI Travel Planner | خطط رحلتك بذكاء</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle">🌙</button>
+<div class="glass-bg"></div>
+
+<main class="app-container">
+  <div class="hero-mini">
+    <h1>🧠 AI Travel Planner <span>ذكاء اصطناعي لرحلات أحلامك</span></h1>
+    <p>أدخل ميزانيتك، نوع الرحلة، عدد الأيام – وسأخطط لك رحلة متكاملة.</p>
+  </div>
+
+  <!-- Search Destinations -->
+  <div class="planner-card">
+    <div class="input-group">
+      <label><i class="fas fa-search"></i> بحث عن وجهة</label>
+      <input type="text" id="searchInput" placeholder="ابحث عن وجهة... (باريس، دبي، اسطنبول، طوكيو)">
+    </div>
+  </div>
+
+  <div class="planner-card">
+    <div class="input-group">
+      <label><i class="fas fa-coins"></i> الميزانية ($)</label>
+      <input type="number" id="budget" value="2200" />
+    </div>
+    <div class="input-group">
+      <label><i class="fas fa-route"></i> نمط الرحلة</label>
+      <select id="type">
+        <option value="luxury">🛎️ Luxury – فاخرة</option>
+        <option value="adventure">⛰️ Adventure – مغامرات</option>
+        <option value="romantic">💕 Romantic – رومانسية</option>
+        <option value="budget">🎒 Budget – اقتصادية</option>
+        <option value="family">👨‍👩‍👧‍👦 Family – عائلية</option>
+      </select>
+    </div>
+    <div class="input-group">
+      <label><i class="fas fa-calendar-week"></i> عدد الأيام</label>
+      <input type="number" id="days" value="5" />
+    </div>
+    <button id="generateBtn"><i class="fas fa-magic"></i> خطط رحلتي بالذكاء الاصطناعي</button>
+  </div>
+
+  <!-- Search Results -->
+  <div id="searchResults" class="result-card" style="display: none;"></div>
+
+  <!-- AI Result -->
+  <div id="result" class="result-card" style="display: none;"></div>
+
+  <!-- Favorites Section -->
+  <div class="bookings-section" id="favoritesSection" style="display: none;">
+    <h2><i class="fas fa-heart" style="color: #ef4444;"></i> الوجهات المفضلة</h2>
+    <div id="favoritesList" class="bookings-grid"></div>
+  </div>
+
+  <!-- Bookings Section -->
+  <div class="bookings-section" id="bookingsSection" style="display: none;">
+    <h2><i class="fas fa-suitcase"></i> حجوزاتي</h2>
+    <div id="bookingStats" class="stats-container"></div>
+    <div id="bookingsList" class="bookings-grid"></div>
+  </div>
+</main>
+
+<footer class="footer-note">
+  <p>✨ AI Travel Planner – AI Scoring Engine + Favorites + PDF Export + Gallery + Booking Management</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
